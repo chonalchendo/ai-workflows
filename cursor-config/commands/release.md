@@ -1,0 +1,107 @@
+/release [--dry-run] [--skip-checks]
+
+Execute the release workflow.
+
+## Usage
+
+```
+/release                    # Auto-detect version from branch
+/release --dry-run          # Preview without executing
+/release --skip-checks      # Skip validation (not recommended)
+```
+
+## Prerequisites
+
+1. On a `release/X.Y.Z` branch
+2. Working tree clean
+3. All features complete
+4. CI checks pass
+
+## Workflow
+
+```
+PHASE 1: Validate -> CHECKPOINT 1
+PHASE 2: Changelog -> CHECKPOINT 2
+PHASE 3: Merge to Main -> CHECKPOINT 3
+PHASE 4: Post-Release (optional)
+```
+
+---
+
+## Phase 1: Validate
+
+1. Verify on `release/*` branch:
+   ```bash
+   git branch --show-current
+   ```
+2. Check working tree clean:
+   ```bash
+   git status --porcelain
+   ```
+3. Run checks (unless `--skip-checks`):
+   ```bash
+   # Run your project's check commands
+   ```
+4. Review roadmap/spec for completion
+
+**CHECKPOINT 1**: Display validation results. Ask to proceed.
+
+---
+
+## Phase 2: Changelog
+
+1. Gather commits since last tag:
+   ```bash
+   git log $(git describe --tags --abbrev=0)..HEAD --oneline
+   ```
+2. Generate changelog entry
+3. Prepend to CHANGELOG.md
+4. Commit:
+   ```bash
+   git commit -m "docs: update changelog for vX.Y.Z"
+   ```
+
+**CHECKPOINT 2**: Display changelog preview. Ask to proceed.
+
+---
+
+## Phase 3: Merge to Main
+
+```bash
+git checkout main
+git pull origin main
+git merge --no-ff release/X.Y.Z -m "merge: release/X.Y.Z into main"
+git push origin main
+```
+
+CI handles version bumping and tagging automatically.
+
+**CHECKPOINT 3**: Display merge result. Confirm complete.
+
+---
+
+## Phase 4: Post-Release (optional)
+
+1. Verify CI workflows triggered
+2. Offer to create next release branch
+3. Update roadmap status to "Released"
+
+---
+
+## Dry Run Mode
+
+When `--dry-run` specified:
+- Execute validation steps
+- Generate changelog preview
+- Show what would be merged
+- Do NOT modify files or git state
+
+---
+
+## Error Recovery
+
+| Error | Action |
+|-------|--------|
+| Validation fails | Fix issues, re-run `/release` |
+| Merge conflict | Resolve manually, `git add`, `git commit`, re-run |
+| Push rejected | `git pull --rebase`, resolve conflicts, retry |
