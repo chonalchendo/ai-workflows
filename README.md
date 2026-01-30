@@ -7,7 +7,7 @@ General-purpose AI assistant commands, agents, and skills for Claude Code and Op
 ```
 ai-workflows/
 ├── claude-config/           # Claude Code configuration
-│   ├── commands/            # /cw:* commands (e.g., /cw:architect)
+│   ├── commands/            # Slash commands (e.g., /architect)
 │   ├── agents/              # Subagent definitions
 │   └── skills/              # Invocable skills (e.g., /critical-thinking)
 ├── opencode-config/         # OpenCode configuration
@@ -21,45 +21,51 @@ ai-workflows/
 
 ### Claude Code
 
-Commands, agents, and skills are symlinked to `~/.claude/`:
+Symlink the config folders to `~/.claude/`:
 
 ```bash
-# Commands available as /cw:*
-mkdir -p ~/.claude/commands
-ln -sf ~/Development/ai-workflows/claude-config/commands ~/.claude/commands/cw
+# Back up existing folders if needed
+mv ~/.claude/commands ~/.claude/commands.backup 2>/dev/null
+mv ~/.claude/agents ~/.claude/agents.backup 2>/dev/null
+mv ~/.claude/skills ~/.claude/skills.backup 2>/dev/null
 
-# Agents available globally
-ln -sf ~/Development/ai-workflows/claude-config/agents ~/.claude/agents
-
-# Skills available as /skill-name
-mkdir -p ~/.claude/skills
-for skill in critical-thinking design-review designing-architecture designing-tests; do
-  ln -sf ~/Development/ai-workflows/claude-config/skills/$skill ~/.claude/skills/$skill
-done
+# Create symlinks
+ln -s /path/to/ai-workflows/claude-config/commands ~/.claude/commands
+ln -s /path/to/ai-workflows/claude-config/agents ~/.claude/agents
+ln -s /path/to/ai-workflows/claude-config/skills ~/.claude/skills
 ```
+
+Restart Claude Code to load the new configuration.
 
 ### OpenCode
 
-Copy or symlink to your project's `.opencode/` directory as needed.
+Symlink the config folders to `~/.opencode/`:
+
+```bash
+ln -s /path/to/ai-workflows/opencode-config/command ~/.opencode/command
+ln -s /path/to/ai-workflows/opencode-config/agent ~/.opencode/agent
+ln -s /path/to/ai-workflows/opencode-config/skill ~/.opencode/skill
+```
 
 ## Available Commands
 
 | Command | Description |
 |---------|-------------|
-| `/cw:architect` | Architectural design session with critical analysis |
-| `/cw:challenge` | Force deep multi-perspective analysis |
-| `/cw:commit` | Commit changes with conventional commit format |
-| `/cw:debug` | Systematic debugging session |
-| `/cw:docs` | Generate or update documentation |
-| `/cw:examples` | Create or update examples |
-| `/cw:feature` | Implement a feature with guided checkpoints |
-| `/cw:mentor` | Educational mode - explains decisions and teaches |
-| `/cw:rapid` | Fast iteration mode - quick fixes |
-| `/cw:release` | Automated release workflow |
-| `/cw:research` | Research codebase and external docs |
-| `/cw:review` | Comprehensive code review |
-| `/cw:tests` | Generate, update, or run tests |
-| `/cw:verify` | Multi-phase verification pipeline |
+| `/architect` | Architectural design session with critical analysis |
+| `/challenge` | Force deep multi-perspective analysis |
+| `/commit` | Commit changes with conventional commit format |
+| `/debug` | Systematic debugging session |
+| `/docs` | Generate or update documentation |
+| `/examples` | Create or update examples |
+| `/feature` | Implement a feature with guided checkpoints |
+| `/mentor` | Educational mode - explains decisions and teaches |
+| `/rapid` | Fast iteration mode - quick fixes |
+| `/release` | Automated release workflow |
+| `/research` | Research codebase and external docs |
+| `/review` | Comprehensive code review |
+| `/tests` | Generate, update, or run tests |
+| `/verify` | Multi-phase verification pipeline |
+| `/create-skill` | Create or update Claude skills with guided workflow |
 
 ## Available Agents
 
@@ -89,5 +95,6 @@ Skills are invocable capabilities that Claude can load when relevant or you can 
 | Design Review | `/design-review` | Ousterhout's 15 design principles and 14 code red flags |
 | Designing Architecture | `/designing-architecture` | SOLID, DDD, hexagonal architecture, system design patterns |
 | Designing Tests | `/designing-tests` | Testing pyramid, TDD/BDD, mocking strategies, coverage planning |
+| Skill Authoring | `/skill-authoring` | Anthropic's best practices for writing effective skills |
 
 Claude automatically loads these skills when relevant (e.g., during architecture discussions or code reviews), or you can invoke them directly.
